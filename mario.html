@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mario Platform Game</title>
+
+    <!-- ===== CSS START ===== -->
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(#87ceeb, #ffffff);
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 10px;
+        }
+
+        p {
+            margin-bottom: 10px;
+        }
+
+        /* Game area */
+        .game {
+            width: 800px;
+            height: 400px;
+            background: #5c94fc;
+            border: 4px solid #333;
+            margin: 20px auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Ground */
+        .ground {
+            width: 100%;
+            height: 60px;
+            background: #8b4513;
+            position: absolute;
+            bottom: 0;
+        }
+
+        /* Player */
+        .player {
+            width: 40px;
+            height: 50px;
+            background: red;
+            position: absolute;
+            bottom: 60px;
+            left: 50px;
+            border-radius: 5px;
+        }
+    </style>
+    <!-- ===== CSS END ===== -->
+</head>
+
+<body>
+
+<h1>🍄 Mario Platform Game</h1>
+<p>Use ⬅️ ➡️ to move, ⬆️ to jump</p>
+
+<div class="game">
+    <div class="ground"></div>
+    <div class="player"></div>
+</div>
+
+<!-- ===== JAVASCRIPT START ===== -->
+<script>
+    const player = document.querySelector('.player')
+
+    let posX = 50
+    let posY = 60
+    let velocityY = 0
+    let isJumping = false
+
+    const gravity = 0.8
+    const moveSpeed = 7
+
+    const keys = {
+        ArrowLeft: false,
+        ArrowRight: false,
+        ArrowUp: false
+    }
+
+    document.addEventListener('keydown', e => {
+        if (keys.hasOwnProperty(e.key)) {
+            keys[e.key] = true
+        }
+    })
+
+    document.addEventListener('keyup', e => {
+        if (keys.hasOwnProperty(e.key)) {
+            keys[e.key] = false
+        }
+    })
+
+    function gameLoop() {
+        // Move left/right
+        if (keys.ArrowLeft) posX -= moveSpeed
+        if (keys.ArrowRight) posX += moveSpeed
+
+        // Jump
+        if (keys.ArrowUp && !isJumping) {
+            velocityY = 15
+            isJumping = true
+        }
+
+        // Gravity
+        velocityY -= gravity
+        posY += velocityY
+
+        // Ground collision
+        if (posY <= 60) {
+            posY = 60
+            velocityY = 0
+            isJumping = false
+        }
+
+        // Boundaries
+        if (posX < 0) posX = 0
+        if (posX > 760) posX = 760
+
+        // Apply styles
+        player.style.left = posX + 'px'
+        player.style.bottom = posY + 'px'
+
+        requestAnimationFrame(gameLoop)
+    }
+
+    gameLoop()
+</script>
+<!-- ===== JAVASCRIPT END ===== -->
+
+</body>
+</html>
